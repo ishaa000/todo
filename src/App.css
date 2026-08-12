@@ -1,0 +1,79 @@
+@import url('./assets/styles/tokens.css');
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+  font-family: var(--font-family);
+}
+
+.app-shell {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+.app-main {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* CLEAN FIX: These automatically evaluate to 0px on screens <= 768px */
+  margin-left: var(--sidebar-offset);
+  width: calc(100% - var(--sidebar-offset));
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: margin-left 0.28s ease, width 0.28s ease;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 0; 
+  display: flex; 
+}
+
+.task-list-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVE TABLET & MOBILE RE-ALIGNMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Notice: margin-left and width values are handled cleanly by the offset variable above */
+  .app-main {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .main-content {
+    overflow: hidden;
+    min-height: 0;
+  }
+}
